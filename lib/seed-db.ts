@@ -90,9 +90,9 @@ async function seed() {
   await supabase.from('projects').delete().neq('id', '00000000-0000-0000-0000-000000000000');
 
   const projectsToInsert = [
-    { name: 'SamCart Web Design', description: 'Design updates and landing page optimized for high conversion rates.', deadline: '2026-12-10', status: 'active', created_by: profileIdMap['admin@demo.com'] },
-    { name: 'InstaSupply App Design', description: 'Inventory management dashboard and iOS/Android app UI design.', deadline: '2026-12-25', status: 'active', created_by: profileIdMap['admin@demo.com'] },
-    { name: 'Kuppl Dashboard Design', description: 'Refined statistics board and customer relationship panel design.', deadline: '2027-01-16', status: 'active', created_by: profileIdMap['admin@demo.com'] }
+    { name: 'Atlas Web Design', description: 'Design updates and landing page optimized for high conversion rates.', deadline: '2026-12-10', status: 'active', created_by: profileIdMap['admin@demo.com'] },
+    { name: 'Pinecrest App Design', description: 'Inventory management dashboard and iOS/Android app UI design.', deadline: '2026-12-25', status: 'active', created_by: profileIdMap['admin@demo.com'] },
+    { name: 'Lumen Dashboard Design', description: 'Refined statistics board and customer relationship panel design.', deadline: '2027-01-16', status: 'active', created_by: profileIdMap['admin@demo.com'] }
   ];
 
   const { data: insertedProjects, error: projectError } = await supabase
@@ -116,24 +116,24 @@ async function seed() {
   console.log('Setting up project members...');
   const membersToInsert: any[] = [];
   
-  // Assign all members to SamCart
+  // Assign all members to Atlas
   Object.values(profileIdMap).forEach((profileId) => {
-    membersToInsert.push({ project_id: projectMap['SamCart Web Design'], profile_id: profileId });
+    membersToInsert.push({ project_id: projectMap['Atlas Web Design'], profile_id: profileId });
   });
 
-  // Assign some to InstaSupply
-  const instaMembers = ['admin@demo.com', 'pm@demo.com', 'ethan@demo.com', 'mason@demo.com'];
-  instaMembers.forEach((email) => {
+  // Assign some to Pinecrest
+  const pinecrestMembers = ['admin@demo.com', 'pm@demo.com', 'ethan@demo.com', 'mason@demo.com'];
+  pinecrestMembers.forEach((email) => {
     if (profileIdMap[email]) {
-      membersToInsert.push({ project_id: projectMap['InstaSupply App Design'], profile_id: profileIdMap[email] });
+      membersToInsert.push({ project_id: projectMap['Pinecrest App Design'], profile_id: profileIdMap[email] });
     }
   });
 
-  // Assign some to Kuppl
-  const kupplMembers = ['admin@demo.com', 'pm@demo.com', 'noah@demo.com', 'ave@demo.com'];
-  kupplMembers.forEach((email) => {
+  // Assign some to Lumen
+  const lumenMembers = ['admin@demo.com', 'pm@demo.com', 'noah@demo.com', 'ave@demo.com'];
+  lumenMembers.forEach((email) => {
     if (profileIdMap[email]) {
-      membersToInsert.push({ project_id: projectMap['Kuppl Dashboard Design'], profile_id: profileIdMap[email] });
+      membersToInsert.push({ project_id: projectMap['Lumen Dashboard Design'], profile_id: profileIdMap[email] });
     }
   });
 
@@ -148,7 +148,7 @@ async function seed() {
   console.log('Setting up tasks...');
   const tasksToInsert = [
     {
-      project_id: projectMap['SamCart Web Design'],
+      project_id: projectMap['Atlas Web Design'],
       title: 'Analyze competitor strategies',
       description: 'Review competitors landing pages, hero sections, and value propositions.',
       assigned_to: profileIdMap['david@demo.com'],
@@ -158,7 +158,7 @@ async function seed() {
       created_by: profileIdMap['admin@demo.com']
     },
     {
-      project_id: projectMap['SamCart Web Design'],
+      project_id: projectMap['Atlas Web Design'],
       title: 'Develop blog post strategy',
       description: 'Create a content calendar and keyword research checklist.',
       assigned_to: profileIdMap['liam@demo.com'],
@@ -168,7 +168,7 @@ async function seed() {
       created_by: profileIdMap['admin@demo.com']
     },
     {
-      project_id: projectMap['SamCart Web Design'],
+      project_id: projectMap['Atlas Web Design'],
       title: 'Design homepage layout',
       description: 'Sketch out mid-fidelity wireframes and gather initial feedback.',
       assigned_to: profileIdMap['ethan@demo.com'],
@@ -178,7 +178,7 @@ async function seed() {
       created_by: profileIdMap['admin@demo.com']
     },
     {
-      project_id: projectMap['SamCart Web Design'],
+      project_id: projectMap['Atlas Web Design'],
       title: 'Plan Instagram campaign',
       description: 'Draft the post copy and design layouts for holiday season ads.',
       assigned_to: profileIdMap['david@demo.com'],
@@ -188,7 +188,7 @@ async function seed() {
       created_by: profileIdMap['admin@demo.com']
     },
     {
-      project_id: projectMap['SamCart Web Design'],
+      project_id: projectMap['Atlas Web Design'],
       title: 'Create user authentication flow',
       description: 'Set up login, signup, password resets, and user roles logic.',
       assigned_to: profileIdMap['ethan@demo.com'],
@@ -198,7 +198,7 @@ async function seed() {
       created_by: profileIdMap['admin@demo.com']
     },
     {
-      project_id: projectMap['Kuppl Dashboard Design'],
+      project_id: projectMap['Lumen Dashboard Design'],
       title: 'Create brand guidelines',
       description: 'Formulate color palettes, font weights, and icon usage rules.',
       assigned_to: profileIdMap['noah@demo.com'],
@@ -208,7 +208,7 @@ async function seed() {
       created_by: profileIdMap['admin@demo.com']
     },
     {
-      project_id: projectMap['Kuppl Dashboard Design'],
+      project_id: projectMap['Lumen Dashboard Design'],
       title: 'Finalize UI components',
       description: 'Refine buttons, badges, selectors, tables, and dropdowns.',
       assigned_to: profileIdMap['noah@demo.com'],
@@ -218,7 +218,7 @@ async function seed() {
       created_by: profileIdMap['admin@demo.com']
     },
     {
-      project_id: projectMap['Kuppl Dashboard Design'],
+      project_id: projectMap['Lumen Dashboard Design'],
       title: 'Conduct user feedback sessions',
       description: 'Test the designs with a small sample of target users.',
       assigned_to: profileIdMap['ave@demo.com'],
@@ -228,7 +228,7 @@ async function seed() {
       created_by: profileIdMap['admin@demo.com']
     },
     {
-      project_id: projectMap['SamCart Web Design'],
+      project_id: projectMap['Atlas Web Design'],
       title: 'Conduct website audit for SEO',
       description: 'Find broken links, slow pages, and missing meta descriptions.',
       assigned_to: profileIdMap['liam@demo.com'],

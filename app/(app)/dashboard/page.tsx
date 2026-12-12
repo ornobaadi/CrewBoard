@@ -30,7 +30,7 @@ const MOCK_PROFILES = [
 const MOCK_PROJECTS = [
   {
     id: "p1",
-    name: "SamCart Web Design",
+    name: "Atlas Web Design",
     progress: 80,
     tasksCount: 24,
     deadline: "10 Dec, 2026",
@@ -39,7 +39,7 @@ const MOCK_PROJECTS = [
   },
   {
     id: "p2",
-    name: "InstaSupply App Design",
+    name: "Pinecrest App Design",
     progress: 60,
     tasksCount: 18,
     deadline: "25 Dec, 2025",
@@ -48,7 +48,7 @@ const MOCK_PROJECTS = [
   },
   {
     id: "p3",
-    name: "Kuppl Dashboard Design",
+    name: "Lumen Dashboard Design",
     progress: 20,
     tasksCount: 28,
     deadline: "16 Jan, 2026",
@@ -72,14 +72,14 @@ const MOCK_TASKS = [
 
 const MOCK_ACTIVITIES = [
   { id: "a1", date: "Today 13 JUL 2025", items: [
-    { actor: MOCK_PROFILES[0], text: "David Smith - Task marked as Started.", context: "Project name: SamCart Web Design" },
-    { actor: MOCK_PROFILES[1], text: "Liam Brown - Task marked as Completed.", context: "Project name: SamCart Web Design" },
-    { actor: MOCK_PROFILES[2], text: "Ethan Garcia - Task marked as Completed.", context: "Project name: InstaSupply App Design" }
+    { actor: MOCK_PROFILES[0], text: "David Smith - Task marked as Started.", context: "Project name: Atlas Web Design" },
+    { actor: MOCK_PROFILES[1], text: "Liam Brown - Task marked as Completed.", context: "Project name: Atlas Web Design" },
+    { actor: MOCK_PROFILES[2], text: "Ethan Garcia - Task marked as Completed.", context: "Project name: Pinecrest App Design" }
   ]},
   { id: "a2", date: "Yesterday 12 JUL 2025", items: [
-    { actor: MOCK_PROFILES[3], text: "Noah Wilson - Task marked as Reviewing.", context: "Project name: Kuppl Dashboard Design" },
-    { actor: MOCK_PROFILES[4], text: "Mason Lee - Task marked as Canceled.", context: "Project name: SamCart Web Design" },
-    { actor: MOCK_PROFILES[5], text: "Ave Martinez - Task marked as Blocked.", context: "Project name: SamCart Web Design" }
+    { actor: MOCK_PROFILES[3], text: "Noah Wilson - Task marked as Reviewing.", context: "Project name: Lumen Dashboard Design" },
+    { actor: MOCK_PROFILES[4], text: "Mason Lee - Task marked as Canceled.", context: "Project name: Atlas Web Design" },
+    { actor: MOCK_PROFILES[5], text: "Ave Martinez - Task marked as Blocked.", context: "Project name: Atlas Web Design" }
   ]}
 ];
 
